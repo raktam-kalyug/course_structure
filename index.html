@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Selection Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🎓 EduPortal</div>
+      <h1>Course Selection Portal</h1>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero / Welcome Section -->
+  <section class="hero">
+    <h2>Welcome, Student! 👋</h2>
+    <p>Browse the available courses below and select the one you'd like to enroll in. Click <strong>"Select Course"</strong> on any card to choose it.</p>
+  </section>
+
+  <!-- Course Listing Section -->
+  <section id="courses" class="courses-section">
+    <h2 class="section-title">Available Courses</h2>
+
+    <div class="course-grid">
+
+      <!-- Course 1 -->
+      <div class="course-card" id="card-1">
+        <div class="course-badge">CS101</div>
+        <h3>Introduction to Programming</h3>
+        <p class="course-desc">Learn the basics of programming using Python. Covers variables, loops, functions, and basic problem solving techniques.</p>
+        <div class="course-meta">
+          <span>👨‍🏫 Dr. Dhurandhar</span>
+          <span>📁 Computer Science</span>
+        </div>
+        <button class="select-btn" onclick="selectCourse('Introduction to Programming', 'CS101', 'Dr. Dhurandhar')">
+          Select Course
+        </button>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-card" id="card-2">
+        <div class="course-badge">WD201</div>
+        <h3>Fundamentals of Web Development</h3>
+        <p class="course-desc">Build websites from scratch using HTML, CSS, and JavaScript. Covers layouts, responsiveness, and basic interactivity.</p>
+        <div class="course-meta">
+          <span>👨‍🏫 Prof. jhatka</span>
+          <span>📁 Web Technologies</span>
+        </div>
+        <button class="select-btn" onclick="selectCourse('Fundamentals of Web Development', 'WD201', 'Prof. jhatka')">
+          Select Course
+        </button>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="course-card" id="card-3">
+        <div class="course-badge">DS301</div>
+        <h3>Data Structures & Algorithms</h3>
+        <p class="course-desc">Understand core data structures like arrays, stacks, queues, and trees. Practice algorithmic thinking and problem solving.</p>
+        <div class="course-meta">
+          <span>👨‍🏫 Dr. Mango Sheikh</span>
+          <span>📁 Computer Science</span>
+        </div>
+        <button class="select-btn" onclick="selectCourse('Data Structures & Algorithms', 'DS301', 'Dr. Mango Sheikh')">
+          Select Course
+        </button>
+      </div>
+
+      <!-- Course 4 -->
+      <div class="course-card" id="card-4">
+        <div class="course-badge">DB401</div>
+        <h3>Database Management Systems</h3>
+        <p class="course-desc">Explore relational databases, SQL queries, ER diagrams, normalization, and database design principles.</p>
+        <div class="course-meta">
+          <span>👨‍🏫 Ms. Rehmaan singh joseph</span>
+          <span>📁 Information Systems</span>
+        </div>
+        <button class="select-btn" onclick="selectCourse('Database Management Systems', 'DB401', 'Ms. Rehmaan singh joseph')">
+          Select Course
+        </button>
+      </div>
+
+      <!-- Course 5 -->
+      <div class="course-card" id="card-5">
+        <div class="course-badge">AI501</div>
+        <h3>Artificial Intelligence Basics</h3>
+        <p class="course-desc">Introduction to AI concepts including machine learning, neural networks, and real-world AI applications in modern technology.</p>
+        <div class="course-meta">
+          <span>👨‍🏫 Dr. Humza Ali Mazari</span>
+          <span>📁 Artificial Intelligence</span>
+        </div>
+        <button class="select-btn" onclick="selectCourse('Artificial Intelligence Basics', 'AI501', 'Dr. Humza Ali Mazari')">
+          Select Course
+        </button>
+      </div>
+
+      <!-- Course 6 -->
+      <div class="course-card" id="card-6">
+        <div class="course-badge">NET202</div>
+        <h3>Computer Networks</h3>
+        <p class="course-desc">Learn how networks work, including TCP/IP, routing, DNS, HTTP protocols and the fundamentals of network security.</p>
+        <div class="course-meta">
+          <span>👨‍🏫 Mr. khatarnaak khattar</span>
+          <span>📁 Networking</span>
+        </div>
+        <button class="select-btn" onclick="selectCourse('Computer Networks', 'NET202', 'Mr. khatarnaak khattar')">
+          Select Course
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Selected Course Display -->
+  <section id="selected-section" class="selected-section" style="display:none;">
+    <div class="selected-box">
+      <h3>✅ You have selected:</h3>
+      <p id="selected-name" class="sel-name"></p>
+      <p id="selected-code" class="sel-detail"></p>
+      <p id="selected-instructor" class="sel-detail"></p>
+      <button class="clear-btn" onclick="clearSelection()">❌ Clear Selection</button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="info-section">
+    <h2>About This Portal</h2>
+    <p>This course selection portal is designed to help students easily browse and pick courses for their upcoming semester. All course information is updated regularly by the academic department.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="info-section">
+    <h2>Contact Us</h2>
+    <p>📧 Email: academics@eduportal.edu.pk</p>
+    <p>📞 Phone: +92-300-1234567</p>
+    <p>🏢 Office: Block C, Room 204, Main Campus</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 EduPortal — All Rights Reserved | Fundamentals of Web Development</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

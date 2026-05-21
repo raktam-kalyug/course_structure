@@ -1,0 +1,382 @@
+/* =============================================
+   style.css - Course Selection Portal Styles
+   Fundamentals of Web Development Assignment
+   ============================================= */
+
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ---- CSS Variables (color theme) ---- */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --accent: #f59e0b;
+  --bg: #f0f4ff;
+  --white: #ffffff;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --card-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --nav-bg: #1e3a8a;
+}
+
+/* ---- Reset & Base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---- Header ---- */
+header {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: var(--white);
+  padding: 24px 40px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 2rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Navigation ---- */
+nav {
+  background-color: var(--nav-bg);
+  padding: 0 40px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+nav ul li a {
+  display: inline-block;
+  color: #cbd5e1;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+  border-bottom: 3px solid transparent;
+}
+
+nav ul li a:hover {
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-bottom: 3px solid var(--accent);
+}
+
+/* ---- Hero Section ---- */
+.hero {
+  max-width: 1100px;
+  margin: 40px auto 10px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ---- Courses Section ---- */
+.courses-section {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* ---- Course Grid ---- */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* ---- Course Card ---- */
+.course-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  border: 2px solid transparent;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  position: relative;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.18);
+}
+
+/* Highlighted state when selected */
+.course-card.selected {
+  border-color: var(--success);
+  background-color: #f0fdf4;
+}
+
+/* ---- Course Badge (code) ---- */
+.course-badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.course-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.course-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  min-height: 60px;
+}
+
+/* ---- Course Meta Info ---- */
+.course-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.course-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- Select Button ---- */
+.select-btn {
+  width: 100%;
+  padding: 11px;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.select-btn:hover {
+  background-color: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+.select-btn:active {
+  transform: scale(0.98);
+}
+
+/* ---- Selected Course Display ---- */
+.selected-section {
+  max-width: 1100px;
+  margin: 10px auto 30px;
+  padding: 0 24px;
+}
+
+.selected-box {
+  background: #ecfdf5;
+  border: 2px solid #86efac;
+  border-radius: 12px;
+  padding: 24px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selected-box h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.sel-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.sel-detail {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ---- Clear Button ---- */
+.clear-btn {
+  margin-top: 10px;
+  align-self: flex-start;
+  padding: 8px 20px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.2s;
+}
+
+.clear-btn:hover {
+  background: #fecaca;
+}
+
+/* ---- Info Sections (About / Contact) ---- */
+.info-section {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 30px 24px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.info-section h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.info-section p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ---- Footer ---- */
+footer {
+  background-color: var(--nav-bg);
+  color: #94a3b8;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  margin-top: 40px;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 20px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  nav {
+    padding: 0 16px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  nav ul li a {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+
+  .hero h2 {
+    font-size: 1.4rem;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-box {
+    padding: 18px;
+  }
+
+  .sel-name {
+    font-size: 1.1rem;
+  }
+}
